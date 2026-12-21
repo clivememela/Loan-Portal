@@ -1,0 +1,6 @@
+[submodule "loan-application-backend"]
+	path = loan-application-backend
+	url = https://github.com/clivememela/loan-application-backend.git
+[submodule "loan-portal-ui"]
+	path = loan-portal-ui
+	url = https://github.com/clivememela/loan-portal-ui.git
