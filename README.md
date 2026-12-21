@@ -116,7 +116,11 @@ SUBMITTED ──► UNDER_REVIEW ──► APPROVED  (terminal)
 
 ## Docker
 
-A `docker-compose.yml` in `loan-portal-ui/` defines `postgres`, `backend`, and `frontend` services. Note the compose build contexts assume it is run from the **repository root** — copy it up one level or run with `-f` from the root before `docker compose up --build`.
+A `docker-compose.yml` at the repository root defines `postgres`, `backend`, and `frontend` services with build contexts pointing into each submodule. Run it from the root:
+
+```bash
+docker compose up --build
+```
 
 ## Development commands
 
