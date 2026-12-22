@@ -114,13 +114,24 @@ SUBMITTED ──► UNDER_REVIEW ──► APPROVED  (terminal)
 - Spring Security protects all `/api/**` routes except auth endpoints; role-based checks distinguish `CUSTOMER` and `BANKER`.
 - Never commit `JWT_SECRET` or database credentials.
 
-## Docker
+## Docker (full app)
 
-A `docker-compose.yml` at the repository root defines `postgres`, `backend`, and `frontend` services with build contexts pointing into each submodule. Run it from the root:
+The root `docker-compose.yml` runs the full stack (Postgres + backend + frontend) using the submodule build contexts.
 
 ```bash
+cp .env.example .env          # optional: override defaults
 docker compose up --build
 ```
+
+Services / ports (defaults):
+- Frontend (nginx, serves the Angular app and proxies `/api` to backend): `http://localhost:4200`
+- Backend (Spring Boot API): `http://localhost:8080` (health: `GET /api/auth/health`)
+- Postgres: `localhost:5432` (db `loan_portal_db`)
+
+Notes:
+- The frontend uses a relative API base (`/api`). In Docker, nginx proxies `/api/*` to the `backend` service; in local dev (`npm start`) the Angular dev-server proxy (`proxy.conf.json`) does the same.
+- Set a real `JWT_SECRET` in `.env` for anything beyond local dev.
+- Uploaded document size limit is aligned to 30MB (backend + nginx).
 
 ## Development commands
 

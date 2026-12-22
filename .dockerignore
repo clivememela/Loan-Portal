@@ -1,0 +1,13 @@
+.git
+.gitmodules
+**/node_modules
+**/dist
+**/build
+**/.gradle
+**/.angular
+**/coverage
+**/.idea
+**/.vscode
+.env
+.env.*
+!.env.example
